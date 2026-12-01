@@ -1,0 +1,11 @@
+schema: spec-driven
+
+context: |
+  reqbit is a local-first, zero-login browser API & Request Workbench in a pnpm workspace.
+  - Strict contract-only module isolation:
+    - `packages/contracts` contains ONLY pure TypeScript interfaces, typed domain events, and immutable state snapshot types (zero runtime logic).
+    - Feature modules (`packages/*`) NEVER import each other; they depend ONLY on `@reqbit/contracts`.
+    - Only `apps/web/src/bootstrap.ts` wires concrete modules together.
+  - Pure logic modules (`env-resolver`, `curl-codec`, `diff-engine`) must have zero DOM, Canvas, or React imports and full Vitest unit tests.
+  - UI aesthetic: Piixpal-inspired retro-modern indie toybox (sharp 1px borders, 0-4px corners, Dark Terminal & Paper Light themes, Inter/Geist + JetBrains Mono + Silkscreen/Pixelify Sans, Bayer-dithered empty states, CRT scanline toggle, living element-aware pixel pals).
+  - Every slice must pass `make verify` (typecheck, lint/boundary checks, unit tests, build).
