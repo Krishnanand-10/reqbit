@@ -38,6 +38,12 @@ importers:
         specifier: workspace:*
         version: link:../contracts
 
+  packages/http-runner:
+    dependencies:
+      '@reqbit/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+
 packages:
 
   '@esbuild/aix-ppc64@0.28.2':

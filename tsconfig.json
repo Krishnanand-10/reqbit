@@ -3,6 +3,7 @@
   "references": [
     { "path": "packages/contracts" },
     { "path": "packages/env-resolver" },
-    { "path": "packages/curl-codec" }
+    { "path": "packages/curl-codec" },
+    { "path": "packages/http-runner" }
   ]
 }
