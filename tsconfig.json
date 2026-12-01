@@ -5,6 +5,7 @@
     { "path": "packages/env-resolver" },
     { "path": "packages/curl-codec" },
     { "path": "packages/http-runner" },
-    { "path": "packages/diff-engine" }
+    { "path": "packages/diff-engine" },
+    { "path": "packages/storage" }
   ]
 }
