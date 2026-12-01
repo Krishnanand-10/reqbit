@@ -26,6 +26,12 @@ importers:
 
   packages/contracts: {}
 
+  packages/curl-codec:
+    dependencies:
+      '@reqbit/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+
   packages/env-resolver:
     dependencies:
       '@reqbit/contracts':

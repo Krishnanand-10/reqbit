@@ -2,6 +2,7 @@
   "files": [],
   "references": [
     { "path": "packages/contracts" },
-    { "path": "packages/env-resolver" }
+    { "path": "packages/env-resolver" },
+    { "path": "packages/curl-codec" }
   ]
 }
