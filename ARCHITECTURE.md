@@ -87,9 +87,9 @@ reqbit/
 
 ---
 
-## 5. UI & Aesthetic Specification (Piixpal-Inspired)
+## 5. UI & Aesthetic Specification
 
-- **Design Language**: Retro-modern indie toybox (`https://piixpal.dvkk.dev/`).
+- **Design Language**: Retro-modern indie toybox.
 - **Layout & Surfaces**: Modular shadcn/Vercel-inspired grid with sharp `1px solid` borders, `0–4px` border radius, zero blurry SaaS drop-shadows.
 - **Dual Signature Themes**:
   - **Dark Terminal**: `#09090b` background, `#111114` cards, `#27272a` borders.
