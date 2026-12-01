@@ -50,6 +50,12 @@ importers:
         specifier: workspace:*
         version: link:../contracts
 
+  packages/pixel-pal:
+    dependencies:
+      '@reqbit/contracts':
+        specifier: workspace:*
+        version: link:../contracts
+
   packages/storage:
     dependencies:
       '@reqbit/contracts':

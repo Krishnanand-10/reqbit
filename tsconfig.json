@@ -6,6 +6,7 @@
     { "path": "packages/curl-codec" },
     { "path": "packages/http-runner" },
     { "path": "packages/diff-engine" },
-    { "path": "packages/storage" }
+    { "path": "packages/storage" },
+    { "path": "packages/pixel-pal" }
   ]
 }
