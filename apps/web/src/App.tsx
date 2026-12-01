@@ -1,14 +1,37 @@
 import { useEffect, useState } from 'react';
 import type { WorkbenchSnapshot } from '@reqbit/contracts';
-import type { WorkbenchExtendedController } from './bootstrap.js';
+import { CurlModal } from './components/CurlModal.js';
+import { DiffView } from './components/DiffView.js';
+import { EnvManager } from './components/EnvManager.js';
+import { PixelPalOverlay } from './components/PixelPalOverlay.js';
+import { RequestBuilder } from './components/RequestBuilder.js';
+import { ResponseViewer } from './components/ResponseViewer.js';
+import { Sidebar } from './components/Sidebar.js';
+import { TopBar } from './components/TopBar.js';
+import type { SpriteResolver, WorkbenchAppController } from './types.js';
 
-export function App({ controller }: { readonly controller: WorkbenchExtendedController }) {
+interface AppProps {
+  readonly controller: WorkbenchAppController;
+  readonly resolveSprite: SpriteResolver;
+}
+
+export function App({ controller, resolveSprite }: AppProps) {
   const [snapshot, setSnapshot] = useState<WorkbenchSnapshot>(() => controller.getSnapshot());
+  const [curlModal, setCurlModal] = useState<{
+    readonly mode: 'import' | 'export';
+    readonly text: string;
+  } | null>(null);
 
   useEffect(() => {
     const unsub = controller.subscribe(setSnapshot);
     void controller.init();
-    return unsub;
+    const timer = window.setInterval(() => {
+      controller.tickPixelPal(Date.now());
+    }, 650);
+    return () => {
+      window.clearInterval(timer);
+      unsub();
+    };
   }, [controller]);
 
   useEffect(() => {
@@ -17,35 +40,48 @@ export function App({ controller }: { readonly controller: WorkbenchExtendedCont
   }, [snapshot.theme, snapshot.crtScanlines]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[var(--rb-bg)] text-[var(--rb-ink)]">
-      <header className="h-12 px-4 border-b border-[var(--rb-border)] bg-[var(--rb-surface)] flex items-center justify-between">
-        <span className="font-pixel text-sm tracking-wider">REQBIT</span>
-        <div className="flex items-center gap-2">
-          <button
-            type="button"
-            onClick={() => controller.toggleCrtScanlines()}
-            className="px-2 py-1 text-xs font-pixel border border-[var(--rb-border)] rounded-[2px]"
-          >
-            CRT: {snapshot.crtScanlines ? 'ON' : 'OFF'}
-          </button>
-          <button
-            type="button"
-            onClick={() =>
-              controller.setTheme(
-                snapshot.theme === 'dark-terminal' ? 'paper-light' : 'dark-terminal',
-              )
-            }
-            className="px-2 py-1 text-xs font-pixel border border-[var(--rb-border)] rounded-[2px]"
-          >
-            {snapshot.theme === 'dark-terminal' ? 'PAPER' : 'TERMINAL'}
-          </button>
-        </div>
-      </header>
-      <main className="flex-1 p-6 bg-bayer-dots flex items-center justify-center">
-        <div className="p-6 border border-[var(--rb-border)] bg-[var(--rb-surface)] rounded-[2px]">
-          <p className="font-pixel text-xs">REQBIT WORKBENCH BEDROCK READY</p>
-        </div>
-      </main>
+    <div className="h-screen flex flex-col overflow-hidden bg-[var(--rb-bg)] text-[var(--rb-ink)]">
+      <TopBar
+        snapshot={snapshot}
+        controller={controller}
+        resolveSprite={resolveSprite}
+        onOpenCurlImport={() => setCurlModal({ mode: 'import', text: '' })}
+        onOpenCurlExport={() => setCurlModal({ mode: 'export', text: controller.exportCurl() })}
+      />
+
+      <div className="flex-1 flex overflow-hidden">
+        <Sidebar snapshot={snapshot} controller={controller} />
+
+        <main className="flex-1 flex flex-col overflow-hidden">
+          {snapshot.activeTab === 'builder' && (
+            <>
+              <RequestBuilder snapshot={snapshot} controller={controller} />
+              <ResponseViewer snapshot={snapshot} />
+            </>
+          )}
+          {snapshot.activeTab === 'diff' && (
+            <DiffView snapshot={snapshot} controller={controller} />
+          )}
+          {snapshot.activeTab === 'env' && (
+            <EnvManager snapshot={snapshot} controller={controller} />
+          )}
+        </main>
+      </div>
+
+      <PixelPalOverlay
+        pixelPal={snapshot.pixelPal}
+        resolveSprite={resolveSprite}
+        onDismissToast={(id) => controller.dismissToast(id)}
+      />
+
+      {curlModal && (
+        <CurlModal
+          mode={curlModal.mode}
+          initialText={curlModal.text}
+          onClose={() => setCurlModal(null)}
+          onImport={(cmd) => controller.importCurl(cmd).warnings}
+        />
+      )}
     </div>
   );
 }

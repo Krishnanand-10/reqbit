@@ -15,8 +15,10 @@ import { createCurlCodec } from '@reqbit/curl-codec';
 import { createDiffEngine } from '@reqbit/diff-engine';
 import { createEnvResolver } from '@reqbit/env-resolver';
 import { createHttpRunner } from '@reqbit/http-runner';
-import { createPixelPalEngine } from '@reqbit/pixel-pal';
+import { createPixelPalEngine, getPixelPalSprite } from '@reqbit/pixel-pal';
 import { createStorage } from '@reqbit/storage';
+
+export const resolvePixelPalSprite = getPixelPalSprite;
 
 export interface WorkbenchExtendedController extends WorkbenchController {
   init(): Promise<void>;
