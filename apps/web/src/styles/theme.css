@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="dark-terminal"] {
+  --rb-bg: #09090b;
+  --rb-surface: #111114;
+  --rb-surface-alt: #18181b;
+  --rb-border: #27272a;
+  --rb-ink: #f4f4f5;
+  --rb-muted: #a1a1aa;
+  --rb-accent-green: #22c55e;
+  --rb-accent-amber: #f59e0b;
+  --rb-accent-red: #ef4444;
+  --rb-accent-blue: #38bdf8;
+  --rb-dither: rgba(255, 255, 255, 0.06);
+  color-scheme: dark;
+}
+
+[data-theme="paper-light"] {
+  --rb-bg: #f6f5f0;
+  --rb-surface: #ffffff;
+  --rb-surface-alt: #eeede6;
+  --rb-border: #18181b;
+  --rb-ink: #18181b;
+  --rb-muted: #52525b;
+  --rb-accent-green: #16a34a;
+  --rb-accent-amber: #d97706;
+  --rb-accent-red: #dc2626;
+  --rb-accent-blue: #0284c7;
+  --rb-dither: rgba(24, 24, 27, 0.08);
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--rb-bg);
+  color: var(--rb-ink);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-pixel {
+  font-family: "Silkscreen", monospace;
+  letter-spacing: 0.02em;
+}
+
+.font-mono-code {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+/* Bayer / dot-matrix dithered surface for empty states & sparklines */
+.bg-bayer-dots {
+  background-image: radial-gradient(var(--rb-dither) 1px, transparent 1px);
+  background-size: 6px 6px;
+}
+
+/* Optional CRT scanlines overlay */
+.crt-scanlines::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.14) 3px,
+    rgba(0, 0, 0, 0.14) 4px
+  );
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
